@@ -1,0 +1,7 @@
+interface:
+  display_name: "Aesthetic Descriptions"
+  short_description: "Curated aesthetic modifiers for visual prompt design"
+  icon_small: "./assets/aesthetic-modifiers-icon.png"
+  icon_large: "./assets/aesthetic-modifiers-icon.png"
+  brand_color: "#2DD4BF"
+  default_prompt: "Use $aesthetic-descriptions to enrich an image prompt with categorized aesthetic modifiers."

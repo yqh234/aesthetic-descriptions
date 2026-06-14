@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>美学修饰词效果库</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f4ef;
+      --ink: #1d1d1b;
+      --muted: #696760;
+      --line: #ded9ce;
+      --paper: #fffdf8;
+      --accent: #176c67;
+      --accent-soft: #d7ebe7;
+      --shadow: 0 18px 45px rgba(35, 32, 25, .11);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 255, 255, .9), transparent 30%),
+        linear-gradient(135deg, #f7f3ea 0%, #f2f6f4 48%, #f4efe6 100%);
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    }
+
+    header {
+      padding: 34px clamp(18px, 4vw, 52px) 18px;
+      border-bottom: 1px solid rgba(222, 217, 206, .8);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(30px, 5vw, 58px);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      max-width: 760px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .search {
+      width: min(360px, 100%);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 253, 248, .75);
+      padding: 12px 14px;
+      color: var(--ink);
+      font: inherit;
+      outline: none;
+      box-shadow: 0 6px 18px rgba(35, 32, 25, .05);
+    }
+
+    .search:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(23, 108, 103, .12);
+    }
+
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 22px clamp(18px, 4vw, 52px) 44px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .filter {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 253, 248, .72);
+      padding: 8px 13px;
+      color: #34322e;
+      cursor: pointer;
+      font: inherit;
+      transition: .18s ease;
+    }
+
+    .filter:hover,
+    .filter.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: #0c504c;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid rgba(222, 217, 206, .9);
+      border-radius: 8px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .preview {
+      position: relative;
+      min-height: 178px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(222, 217, 206, .85);
+    }
+
+    .preview::before,
+    .preview::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .shape {
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .55);
+      filter: blur(.2px);
+    }
+
+    .s1 { width: 92px; height: 92px; left: 28px; top: 36px; }
+    .s2 { width: 130px; height: 130px; right: 28px; top: 22px; }
+    .s3 { width: 70px; height: 70px; left: 46%; bottom: 18px; }
+
+    .color { background: linear-gradient(135deg, #ef476f, #ffd166 42%, #06d6a0 76%, #118ab2); }
+    .color::after { background: linear-gradient(90deg, rgba(255,255,255,.2), rgba(0,0,0,.18)); mix-blend-mode: overlay; }
+
+    .light { background: linear-gradient(145deg, #0d1b2a, #1b4965 45%, #fca311); }
+    .light::before { background: radial-gradient(circle at 62% 28%, rgba(255,244,191,.95), rgba(255,244,191,.14) 22%, transparent 46%); }
+    .light::after { background: linear-gradient(110deg, transparent 0 42%, rgba(255,255,255,.34) 45%, transparent 58%); }
+
+    .material { background: linear-gradient(135deg, #dad7cd, #a3b18a 46%, #344e41); }
+    .material::before { background-image: repeating-linear-gradient(35deg, rgba(255,255,255,.16) 0 2px, transparent 2px 9px); }
+    .material::after { background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.65), transparent 25%); }
+
+    .composition { background: #f9f4e8; }
+    .composition::before {
+      background:
+        linear-gradient(90deg, transparent 32%, rgba(29,29,27,.16) 32% 33%, transparent 33% 66%, rgba(29,29,27,.16) 66% 67%, transparent 67%),
+        linear-gradient(0deg, transparent 32%, rgba(29,29,27,.16) 32% 33%, transparent 33% 66%, rgba(29,29,27,.16) 66% 67%, transparent 67%);
+    }
+    .composition .block {
+      position: absolute;
+      left: 34%;
+      top: 23%;
+      width: 36%;
+      height: 54%;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #31572c, #90a955);
+      box-shadow: 0 18px 40px rgba(49, 87, 44, .28);
+    }
+
+    .era { background: linear-gradient(135deg, #1b1b1b, #313131 45%, #c9a227); }
+    .era::before { background-image: repeating-radial-gradient(circle at 20% 30%, rgba(255,255,255,.16) 0 1px, transparent 1px 5px); opacity: .6; }
+    .era::after { background: linear-gradient(90deg, rgba(255,236,179,.18), transparent 40%, rgba(0,0,0,.28)); }
+
+    .camera { background: linear-gradient(135deg, #0f172a, #334155); }
+    .camera::before { background: radial-gradient(circle at 50% 50%, transparent 0 26%, rgba(0,0,0,.22) 27% 39%, transparent 40%); }
+    .camera::after { background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.38), transparent 14%), radial-gradient(circle at 72% 30%, rgba(125,211,252,.55), transparent 13%); }
+
+    .emotion { background: linear-gradient(145deg, #283618, #606c38 42%, #dda15e); }
+    .emotion::before { background: linear-gradient(180deg, rgba(255,255,255,.22), transparent 55%, rgba(0,0,0,.2)); }
+
+    .post { background: linear-gradient(135deg, #111827, #7c2d12 48%, #f97316); }
+    .post::before { background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px); background-size: 18px 18px; }
+    .post::after { background: linear-gradient(90deg, rgba(34,211,238,.28), transparent 36%, rgba(244,63,94,.28)); mix-blend-mode: screen; }
+
+    .content { padding: 16px; }
+
+    .category {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 19px;
+      letter-spacing: 0;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      border: 1px solid rgba(222, 217, 206, .95);
+      border-radius: 999px;
+      background: #fbf8f1;
+      padding: 6px 9px;
+      color: #34322e;
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .prompt {
+      margin-top: 14px;
+      border-left: 3px solid var(--accent);
+      padding-left: 10px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .empty {
+      display: none;
+      padding: 28px;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      color: var(--muted);
+      text-align: center;
+      background: rgba(255, 253, 248, .65);
+    }
+
+    .empty.show { display: block; }
+
+    @media (max-width: 720px) {
+      .topbar { align-items: stretch; flex-direction: column; }
+      header { padding-top: 24px; }
+      .preview { min-height: 150px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div>
+        <h1>美学修饰词效果库</h1>
+        <p class="subtitle">把抽象审美词变成可浏览、可组合的提示词面板。适合用于 AI 绘图、摄影策划、设计 moodboard、视觉风格沟通。</p>
+      </div>
+      <input class="search" id="search" type="search" placeholder="搜索：赛博朋克、柔光、胶片、玻璃..." aria-label="搜索修饰词">
+    </div>
+  </header>
+
+  <main>
+    <nav class="filters" aria-label="分类筛选">
+      <button class="filter active" data-filter="all">全部</button>
+      <button class="filter" data-filter="色彩">色彩</button>
+      <button class="filter" data-filter="光影">光影</button>
+      <button class="filter" data-filter="材质">材质</button>
+      <button class="filter" data-filter="构图">构图</button>
+      <button class="filter" data-filter="时代风格">时代风格</button>
+      <button class="filter" data-filter="镜头">镜头</button>
+      <button class="filter" data-filter="情绪">情绪</button>
+      <button class="filter" data-filter="后期">后期</button>
+    </nav>
+
+    <section class="grid" id="grid">
+      <article class="card" data-category="色彩" data-text="色彩 高饱和 低饱和 莫兰迪 撞色 渐变 互补色 单色调 霓虹色 宝石色 马卡龙 青橙色调 冷暖对比 粉彩 糖果色 黑金 银白 黑白 红蓝对比 电光蓝 湖水绿 薄荷绿 珊瑚橙 樱花粉 奶油白 沙漠黄 日落色 镭射色 虹彩色 金属色 深色调 明亮色调 暖色调 冷色调 复古褪色 胶片色调">
+        <div class="preview color"><span class="shape s1"></span><span class="shape s2"></span><span class="shape s3"></span></div>
+        <div class="content">
+          <div class="category"><h2>色彩倾向</h2><span class="hint">Color</span></div>
+          <div class="tags">
+            <span class="tag">高饱和</span><span class="tag">低饱和</span><span class="tag">莫兰迪色</span><span class="tag">撞色</span><span class="tag">互补色</span><span class="tag">单色调</span><span class="tag">霓虹色</span><span class="tag">宝石色</span><span class="tag">马卡龙色</span><span class="tag">青橙色调</span><span class="tag">冷暖对比</span><span class="tag">粉彩</span><span class="tag">糖果色</span><span class="tag">黑金</span><span class="tag">银白</span><span class="tag">黑白</span><span class="tag">红蓝对比</span><span class="tag">电光蓝</span><span class="tag">湖水绿</span><span class="tag">薄荷绿</span><span class="tag">珊瑚橙</span><span class="tag">樱花粉</span><span class="tag">奶油白</span><span class="tag">沙漠黄</span><span class="tag">日落色</span><span class="tag">镭射色</span><span class="tag">虹彩色</span><span class="tag">金属色</span><span class="tag">深色调</span><span class="tag">明亮色调</span><span class="tag">暖色调</span><span class="tag">冷色调</span><span class="tag">复古褪色</span><span class="tag">胶片色调</span>
+          </div>
+          <p class="prompt">示例：高饱和撞色、青橙互补、霓虹边缘光、干净背景。</p>
+        </div>
+      </article>
+
+      <article class="card" data-category="光影" data-text="光影 柔光 硬光 逆光 侧光 轮廓光 伦勃朗光 丁达尔光 体积光 黄金时刻 蓝调时刻 顶光 底光 边缘光 自然光 窗边光 棚拍光 聚光灯 戏剧光 低调光 高调光 烛光 月光 霓虹光 反射光 散射光 轮廓剪影 明暗对比 光斑 漏光 耶稣光 电影布光 环形灯">
+        <div class="preview light"><span class="shape s1"></span><span class="shape s2"></span></div>
+        <div class="content">
+          <div class="category"><h2>光影氛围</h2><span class="hint">Lighting</span></div>
+          <div class="tags">
+            <span class="tag">柔光</span><span class="tag">硬光</span><span class="tag">逆光</span><span class="tag">侧光</span><span class="tag">轮廓光</span><span class="tag">伦勃朗光</span><span class="tag">丁达尔光</span><span class="tag">体积光</span><span class="tag">黄金时刻</span><span class="tag">蓝调时刻</span><span class="tag">顶光</span><span class="tag">底光</span><span class="tag">边缘光</span><span class="tag">自然光</span><span class="tag">窗边光</span><span class="tag">棚拍光</span><span class="tag">聚光灯</span><span class="tag">戏剧光</span><span class="tag">低调光</span><span class="tag">高调光</span><span class="tag">烛光</span><span class="tag">月光</span><span class="tag">霓虹光</span><span class="tag">反射光</span><span class="tag">散射光</span><span class="tag">轮廓剪影</span><span class="tag">明暗对比</span><span class="tag">光斑</span><span class="tag">漏光</span><span class="tag">耶稣光</span><span class="tag">电影布光</span><span class="tag">环形灯</span>
+          </div>
+          <p class="prompt">示例：低照度环境、强轮廓光、空气中可见的体积光束。</p>
+        </div>
+      </article>
+
+      <article class="card" data-category="材质" data-text="材质 玻璃 金属 陶瓷 木纹 织物 磨砂 皮革 水彩 油画 胶片颗粒 亚克力 透明塑料 果冻质感 镜面 铬金属 拉丝铝 铜锈 大理石 水泥 混凝土 石膏 砂岩 丝绸 天鹅绒 羊毛 牛仔布 纸张 折纸 宣纸 颗粒 粉尘 雾面 珠光 釉面 湿润 水面 冰晶 烟雾 泡泡">
+        <div class="preview material"><span class="shape s1"></span><span class="shape s2"></span><span class="shape s3"></span></div>
+        <div class="content">
+          <div class="category"><h2>材质肌理</h2><span class="hint">Texture</span></div>
+          <div class="tags">
+            <span class="tag">玻璃质感</span><span class="tag">拉丝金属</span><span class="tag">陶瓷釉面</span><span class="tag">原木纹理</span><span class="tag">织物纤维</span><span class="tag">磨砂表面</span><span class="tag">皮革纹</span><span class="tag">水彩晕染</span><span class="tag">油画笔触</span><span class="tag">亚克力</span><span class="tag">透明塑料</span><span class="tag">果冻质感</span><span class="tag">镜面反射</span><span class="tag">铬金属</span><span class="tag">拉丝铝</span><span class="tag">铜锈</span><span class="tag">大理石</span><span class="tag">水泥</span><span class="tag">混凝土</span><span class="tag">石膏</span><span class="tag">砂岩</span><span class="tag">丝绸</span><span class="tag">天鹅绒</span><span class="tag">羊毛</span><span class="tag">牛仔布</span><span class="tag">纸张纤维</span><span class="tag">折纸</span><span class="tag">宣纸</span><span class="tag">颗粒感</span><span class="tag">粉尘</span><span class="tag">雾面</span><span class="tag">珠光</span><span class="tag">湿润表面</span><span class="tag">水面反射</span><span class="tag">冰晶</span><span class="tag">烟雾</span><span class="tag">泡泡</span>
+          </div>
+          <p class="prompt">示例：磨砂玻璃、微反射金属边缘、细腻颗粒肌理。</p>
+        </div>
+      </article>
+
+      <article class="card" data-category="构图" data-text="构图 对称 三分法 留白 中心构图 框架式构图 俯拍 仰拍 引导线 极简 负空间 黄金分割 对角线构图 S形构图 放射构图 重复图案 密集构图 开放构图 封闭构图 近景 中景 远景 特写 半身 全身 鸟瞰 低机位 平视 深景深 浅景深 层次 前景遮挡 视觉焦点 大场景 微缩景观">
+        <div class="preview composition"><span class="block"></span></div>
+        <div class="content">
+          <div class="category"><h2>构图方式</h2><span class="hint">Composition</span></div>
+          <div class="tags">
+            <span class="tag">对称构图</span><span class="tag">三分法</span><span class="tag">大面积留白</span><span class="tag">中心构图</span><span class="tag">框架式构图</span><span class="tag">俯拍</span><span class="tag">仰拍</span><span class="tag">引导线</span><span class="tag">负空间</span><span class="tag">黄金分割</span><span class="tag">对角线构图</span><span class="tag">S 形构图</span><span class="tag">放射构图</span><span class="tag">重复图案</span><span class="tag">密集构图</span><span class="tag">开放构图</span><span class="tag">封闭构图</span><span class="tag">近景</span><span class="tag">中景</span><span class="tag">远景</span><span class="tag">特写</span><span class="tag">半身</span><span class="tag">全身</span><span class="tag">鸟瞰</span><span class="tag">低机位</span><span class="tag">平视</span><span class="tag">深景深</span><span class="tag">浅景深</span><span class="tag">前景遮挡</span><span class="tag">层次丰富</span><span class="tag">视觉焦点</span><span class="tag">大场景</span><span class="tag">微缩景观</span>
+          </div>
+          <p class="prompt">示例：三分法主体、大留白、清晰视觉焦点、边缘干净。</p>
+        </div>
+      </article>
+
+      <article class="card" data-category="时代风格" data-text="时代风格 复古 未来主义 包豪斯 新中式 赛博朋克 蒸汽朋克 Y2K Art Deco 胶片 海报 洛可可 巴洛克 极简主义 粗野主义 孟菲斯风 格拉斯哥风 瑞士平面 海报风 波普艺术 超现实主义 表现主义 印象派 浮世绘 国潮 宋代美学 唐风 和风 北欧风 工业风 太空歌剧 废土风 生物朋克 机能风 科幻 UI 复古未来主义 低多边形 像素风">
+        <div class="preview era"><span class="shape s1"></span><span class="shape s2"></span></div>
+        <div class="content">
+          <div class="category"><h2>时代风格</h2><span class="hint">Style</span></div>
+          <div class="tags">
+            <span class="tag">复古胶片</span><span class="tag">未来主义</span><span class="tag">包豪斯</span><span class="tag">新中式</span><span class="tag">赛博朋克</span><span class="tag">蒸汽朋克</span><span class="tag">Y2K</span><span class="tag">Art Deco</span><span class="tag">老海报</span><span class="tag">洛可可</span><span class="tag">巴洛克</span><span class="tag">极简主义</span><span class="tag">粗野主义</span><span class="tag">孟菲斯风</span><span class="tag">瑞士平面</span><span class="tag">波普艺术</span><span class="tag">超现实主义</span><span class="tag">表现主义</span><span class="tag">印象派</span><span class="tag">浮世绘</span><span class="tag">国潮</span><span class="tag">宋代美学</span><span class="tag">唐风</span><span class="tag">和风</span><span class="tag">北欧风</span><span class="tag">工业风</span><span class="tag">太空歌剧</span><span class="tag">废土风</span><span class="tag">生物朋克</span><span class="tag">机能风</span><span class="tag">科幻 UI</span><span class="tag">复古未来主义</span><span class="tag">低多边形</span><span class="tag">像素风</span>
+          </div>
+          <p class="prompt">示例：Art Deco 几何装饰、黑金配色、复古印刷颗粒。</p>
+        </div>
+      </article>
+
+      <article class="card" data-category="镜头" data-text="镜头 广角 长焦 微距 浅景深 鱼眼 移轴 景深散景 运动模糊 电影镜头 长曝光 24mm 35mm 50mm 85mm 100mm macro 超广角 中画幅 胶片相机 宝丽来 航拍 手持摄影 稳定器 跟拍 推镜头 拉镜头 摇镜头 景深压缩 背景虚化 前景虚化 光圈全开 焦外旋转 变形宽银幕 anamorphic 电影画幅 IMAX">
+        <div class="preview camera"><span class="shape s1"></span><span class="shape s3"></span></div>
+        <div class="content">
+          <div class="category"><h2>镜头语言</h2><span class="hint">Lens</span></div>
+          <div class="tags">
+            <span class="tag">广角</span><span class="tag">长焦压缩</span><span class="tag">微距</span><span class="tag">浅景深</span><span class="tag">鱼眼</span><span class="tag">移轴</span><span class="tag">散景光斑</span><span class="tag">运动模糊</span><span class="tag">长曝光</span><span class="tag">24mm</span><span class="tag">35mm</span><span class="tag">50mm</span><span class="tag">85mm</span><span class="tag">100mm macro</span><span class="tag">超广角</span><span class="tag">中画幅</span><span class="tag">胶片相机</span><span class="tag">宝丽来</span><span class="tag">航拍</span><span class="tag">手持摄影</span><span class="tag">稳定器</span><span class="tag">跟拍</span><span class="tag">推镜头</span><span class="tag">拉镜头</span><span class="tag">摇镜头</span><span class="tag">景深压缩</span><span class="tag">背景虚化</span><span class="tag">前景虚化</span><span class="tag">光圈全开</span><span class="tag">焦外旋转</span><span class="tag">变形宽银幕</span><span class="tag">电影画幅</span><span class="tag">IMAX</span>
+          </div>
+          <p class="prompt">示例：85mm 人像镜头、浅景深、背景散景、电影感取景。</p>
+        </div>
+      </article>
+
+      <article class="card" data-category="情绪" data-text="情绪 宁静 孤独 温暖 梦幻 神秘 庄严 浪漫 清冷 治愈 荒诞 忧郁 轻盈 空灵 怀旧 克制 疏离 亲密 明媚 活泼 可爱 甜美 幽暗 压抑 紧张 危险 史诗 宏大 神圣 诗意 童话感 电影感 日常感 高级感 奢华 安静 热烈 慵懒 迷离 干净 通透">
+        <div class="preview emotion"><span class="shape s2"></span><span class="shape s3"></span></div>
+        <div class="content">
+          <div class="category"><h2>情绪基调</h2><span class="hint">Mood</span></div>
+          <div class="tags">
+            <span class="tag">宁静</span><span class="tag">孤独</span><span class="tag">温暖</span><span class="tag">梦幻</span><span class="tag">神秘</span><span class="tag">庄严</span><span class="tag">浪漫</span><span class="tag">清冷</span><span class="tag">治愈</span><span class="tag">荒诞</span><span class="tag">忧郁</span><span class="tag">轻盈</span><span class="tag">空灵</span><span class="tag">怀旧</span><span class="tag">克制</span><span class="tag">疏离</span><span class="tag">亲密</span><span class="tag">明媚</span><span class="tag">活泼</span><span class="tag">可爱</span><span class="tag">甜美</span><span class="tag">幽暗</span><span class="tag">压抑</span><span class="tag">紧张</span><span class="tag">危险</span><span class="tag">史诗感</span><span class="tag">宏大</span><span class="tag">神圣</span><span class="tag">诗意</span><span class="tag">童话感</span><span class="tag">电影感</span><span class="tag">日常感</span><span class="tag">高级感</span><span class="tag">奢华</span><span class="tag">安静</span><span class="tag">热烈</span><span class="tag">慵懒</span><span class="tag">迷离</span><span class="tag">干净</span><span class="tag">通透</span>
+          </div>
+          <p class="prompt">示例：清冷宁静、低对比、远距离主体、克制而有呼吸感。</p>
+        </div>
+      </article>
+
+      <article class="card" data-category="后期" data-text="后期 胶片颗粒 高对比 褪色 暗角 色差 锐化 柔焦 漏光 HDR 黑白 双重曝光 低对比 哑光 曲线调色 分离色调 青橙调色 冷色调 暖色调 LUT 颗粒噪点 扫描线 CRT 故障艺术 像素化 模糊 光晕 辉光 泛光 胶片划痕 老照片 水印纸感 半调网点 丝网印刷 双色调 景深合成 超清 8K 真实渲染">
+        <div class="preview post"><span class="shape s1"></span><span class="shape s2"></span></div>
+        <div class="content">
+          <div class="category"><h2>后期效果</h2><span class="hint">Post</span></div>
+          <div class="tags">
+            <span class="tag">胶片颗粒</span><span class="tag">高对比</span><span class="tag">低对比</span><span class="tag">褪色处理</span><span class="tag">暗角</span><span class="tag">色差</span><span class="tag">锐化</span><span class="tag">柔焦</span><span class="tag">漏光</span><span class="tag">HDR</span><span class="tag">黑白</span><span class="tag">双重曝光</span><span class="tag">哑光</span><span class="tag">曲线调色</span><span class="tag">分离色调</span><span class="tag">青橙调色</span><span class="tag">LUT</span><span class="tag">颗粒噪点</span><span class="tag">扫描线</span><span class="tag">CRT</span><span class="tag">故障艺术</span><span class="tag">像素化</span><span class="tag">动态模糊</span><span class="tag">光晕</span><span class="tag">辉光</span><span class="tag">泛光</span><span class="tag">胶片划痕</span><span class="tag">老照片</span><span class="tag">水印纸感</span><span class="tag">半调网点</span><span class="tag">丝网印刷</span><span class="tag">双色调</span><span class="tag">景深合成</span><span class="tag">超清</span><span class="tag">8K</span><span class="tag">真实渲染</span>
+          </div>
+          <p class="prompt">示例：胶片颗粒、轻微暗角、褪色高光、红蓝色差边缘。</p>
+        </div>
+      </article>
+    </section>
+
+    <div class="empty" id="empty">没有匹配到修饰词，换个关键词试试。</div>
+  </main>
+
+  <script>
+    const cards = [...document.querySelectorAll(".card")];
+    const filters = [...document.querySelectorAll(".filter")];
+    const search = document.querySelector("#search");
+    const empty = document.querySelector("#empty");
+    let active = "all";
+
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      let visible = 0;
+
+      cards.forEach(card => {
+        const categoryMatch = active === "all" || card.dataset.category === active;
+        const textMatch = !q || card.dataset.text.toLowerCase().includes(q);
+        const show = categoryMatch && textMatch;
+        card.style.display = show ? "" : "none";
+        if (show) visible += 1;
+      });
+
+      empty.classList.toggle("show", visible === 0);
+    }
+
+    filters.forEach(btn => {
+      btn.addEventListener("click", () => {
+        active = btn.dataset.filter;
+        filters.forEach(item => item.classList.toggle("active", item === btn));
+        render();
+      });
+    });
+
+    search.addEventListener("input", render);
+  </script>
+</body>
+</html>
